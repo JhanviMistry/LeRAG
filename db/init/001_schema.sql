@@ -1,4 +1,4 @@
--- schema.sql: roles, tables, indexes
+-- 001_schema.sql: roles, tables, indexes
 -- Principle: the DATABASE enforces matter isolation. App code is not trusted to.
 
 CREATE EXTENSION IF NOT EXISTS vector;

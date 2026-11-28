@@ -1,5 +1,5 @@
 
--- rls.sql
+-- 002_rls.sql
 -- Legal RAG: database-enforced matter-level access control.
 -- Fail closed: missing or invalid identity grants no content access.
 --
