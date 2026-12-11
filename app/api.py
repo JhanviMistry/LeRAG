@@ -7,6 +7,8 @@ user may see. Run it with:   uvicorn app.api:app --reload      then open http://
 import math
 from typing import Literal
 from uuid import UUID
+import os
+from fastapi.middleware.cors import CORSMiddleware
 
 import psycopg
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -220,3 +222,20 @@ def upload_document(body: DocumentUpload, user_id: str = Depends(limited_user)):
     except psycopg.errors.InsufficientPrivilege:
         raise HTTPException(403, "You cannot add documents to this matter")
     return DocumentOut(document_id=doc_id)
+
+allowed_origins = [
+    o.strip()
+    for o in os.environ.get(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if o.strip()
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=False,  # Bearer tokens are sent in Authorization header
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type"],
+)
